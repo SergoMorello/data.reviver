@@ -52,7 +52,7 @@ export type ReviverOptions = {
 	onMaxDepth?: (maxDepth: number) => void;
 };
 
-/** Минимальный интерфейс, которого достаточно потребителю (например, larapi). */
+/** Минимальный интерфейс, на который может опираться внешний код вместо класса Reviver. */
 export interface ReviverLike {
 	parse<T = any>(text: string): T;
 	prepare<T = any>(data: unknown): T;

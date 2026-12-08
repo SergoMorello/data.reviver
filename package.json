@@ -33,8 +33,7 @@
     "json",
     "reviver",
     "parse",
-    "transform",
-    "larapi"
+    "transform"
   ],
   "author": "Sergei Serov",
   "license": "MIT",

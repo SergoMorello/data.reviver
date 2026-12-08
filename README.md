@@ -133,7 +133,7 @@ A function you can pass to `JSON.parse` yourself. It runs the field stage only. 
 
 `ReviverOptions`, `ReviverRules`, `ReviverLike`, `ObjectRule`, `ObjectCondition`, `ObjectPredicate`, `ObjectReviver`, `FieldReviver`, `NativeReviver`, `JsonObject`.
 
-`ReviverLike` is the minimal interface consumers depend on:
+`ReviverLike` is the minimal interface for code that accepts a reviver without depending on the `Reviver` class. Check for it with `isReviverLike`:
 
 ```ts
 interface ReviverLike {
@@ -141,43 +141,6 @@ interface ReviverLike {
 	prepare<T = any>(data: unknown): T;
 }
 ```
-
-## Usage with larapi
-
-```ts
-import API, { Reviver } from 'larapi';
-
-// Shorthand in the config, as before
-new API({
-	host,
-	dataReviver: { 'id&route': toImage },
-	reviverDepth: true
-});
-
-// Or a ready-made instance, with every option available
-new API({
-	host,
-	reviver: new Reviver({
-		fields: { created_at: value => new Date(value) },
-		objects: [{ when: 'id&route', revive: toImage }],
-		skipNull: true,
-		deep: true
-	})
-});
-```
-
-larapi accepts any `ReviverLike` in `config.reviver`. A plain function in `config.reviver` is still treated as a native `JSON.parse` reviver and disables `dataReviver`.
-
-When the reviver is built from `dataReviver`, larapi compiles it once and reuses it until `reviver`, `dataReviver` or `reviverDepth` changes. Adding a key to the same `dataReviver` object is therefore not picked up. Replace the object, or set `reviverCache: false` to rebuild the reviver on every parse:
-
-```ts
-new API({ host, dataReviver: rules, reviverCache: false });
-
-api.getConfig().reviverCache = false; // switch off at runtime
-api.getConfig().reviverCache = true;  // and back on
-```
-
-A `Reviver` instance passed in `config.reviver` is always used as is, so `reviverCache` doesn't affect it. Within one instance, rules are compiled once in the constructor: create it once and reuse it rather than per response.
 
 ## License
 
