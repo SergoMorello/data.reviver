@@ -1,6 +1,6 @@
 {
   "name": "data-reviver",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Declarative JSON revivers: transform fields by name and objects by conditions",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
